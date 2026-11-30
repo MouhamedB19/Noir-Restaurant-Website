@@ -6,7 +6,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-
+    opacity: 0;
+    animation: shading 800ms ease-in-out forwards;
 }
 
 .box-modal{
