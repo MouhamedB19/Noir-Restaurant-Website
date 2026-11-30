@@ -7,25 +7,36 @@ import useReveal from './fonctions_utilitaires/useReveal.js'
 import useLoaded from './fonctions_utilitaires/useLoaded.js'
 import TitreSection from './composants_reutilisables/TitreSection'
 import Input from './composants_reutilisables/Input'
+import ModalReservation from './composants_reutilisables/Modals/ModalReservation'
+import {useState} from 'react'
 
 import '../styles/reservation.css'
+
+
+function handleReservation(event){
+    event.preventDefault();
+    setOuvert(true);
+}
+
 function Reservation()
 {
+    const [ouvert,setOuvert] = useState(false);
     const [imageRef, imageVisible] = useReveal();
     const imageChargee = useLoaded(ReservationImage);
     const [formRef, formVisible] = useReveal();
     const listeInfosInputs = [
-        {label: "Date de réservation", name: "date_reservation", type: "text", valeurMin: null,valeurMax: null},                
+        {labelInput: "Date de réservation", name: "date_reservation", type: "date", valeurMin: null,valeurMax: null},                
 
-        {label: "Nombre de convives", name: "nombre_convives", type: "number", valeurMin: 1,valeurMax: 20},
+        {labelInput: "Nombre de convives", name: "nombre_convives", type: "number", valeurMin: 1,valeurMax: 20},
 
-        {label: "Heure de réservation", name: "heure_reservation", type: "time", valeurMin: null,valeurMax: null}
+        {labelInput: "Heure de réservation", name: "heure_reservation", type: "time", valeurMin: null,valeurMax: null}
     ];
     const listeInputs = [];
     for(let i = 0;i < listeInfosInputs.length;i++)
     {
         listeInputs.push(
-            <Input label={listeInfosInputs[i].label} 
+            <Input key={i} 
+            labelInput={listeInfosInputs[i].labelInput} 
             nameInput={listeInfosInputs[i].name} 
             typeInput={listeInfosInputs[i].type}
             valeurMin={listeInfosInputs[i].valeurMin}
@@ -33,6 +44,7 @@ function Reservation()
             />
         );
     }
+
     return(
         <>
             <section className="reservations">
@@ -45,7 +57,10 @@ function Reservation()
                     </div>
                     <div className="box-reservation">
                         <h3>Réserver une table</h3>
-                        <form className="form-reservation">
+                        <form className="form-reservation" onSubmit={(event)=>{
+                            event.preventDefault();
+                            setOuvert(true);
+                        }}>
                             <div className="infos-input">
                                 {listeInputs}
                                 <div className="input-item">                  
@@ -59,11 +74,11 @@ function Reservation()
                                     </select>
                                 </div>
                             </div>
-                            <BoutonDore texte="Réserver"/>
+                            <BoutonDore texte="Réserver" />
                         </form>
                     </div>
                 </div>
-                
+                <ModalReservation estOuvert={ouvert} onClose={()=>{setOuvert(false)}}/>
             </section>
         </>
     );

@@ -1,12 +1,12 @@
 .back-modal{
     background-color: var(--noir_overlay);
-    position: absolute;
+    position: fixed;
     inset: 0;
     z-index: 3;
     display: flex;
     justify-content: center;
     align-items: center;
-    display:none;
+
 }
 
 .box-modal{
@@ -19,6 +19,7 @@
 .box-modal h3{
     margin: 0.8rem;
     font-size: 1.8rem;
+    text-align: center;
 }
 
 .icon-part{
@@ -32,6 +33,11 @@
     cursor: pointer;
 }
 
+.form-modal{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
 
 .form-modal .input-item{
     padding: 0.5rem 0;
