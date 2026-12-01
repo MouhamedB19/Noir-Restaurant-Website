@@ -47,3 +47,9 @@
 .form-modal .btn-gold{
     margin: 1rem 0;
 }
+
+@media screen and (max-width: 768px){
+    .box-modal{
+        width: 80vw;
+    }
+}
