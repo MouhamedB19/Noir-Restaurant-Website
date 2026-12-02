@@ -21,15 +21,19 @@ function handleReservation(event){
 function Reservation()
 {
     const [ouvert,setOuvert] = useState(false);
+    const [dateReservation, setDate] = useState("");
+    const [heureReservation, setHeure] = useState("");
+    const [nombreConvives, setNombreConvives] = useState(1);
+
     const [imageRef, imageVisible] = useReveal();
     const imageChargee = useLoaded(ReservationImage);
     const [formRef, formVisible] = useReveal();
     const listeInfosInputs = [
-        {labelInput: "Date de réservation", name: "date_reservation", type: "date", valeurMin: null,valeurMax: null},                
+        {labelInput: "Date de réservation", name: "date_reservation", type: "date", valeur: dateReservation, fctChange: (e)=>{setDate(e.target.value);},valeurMin: null, valeurMax: null},
 
-        {labelInput: "Nombre de convives", name: "nombre_convives", type: "number", valeurMin: 1,valeurMax: 20},
+        {labelInput: "Nombre de convives", name: "nombre_convives", type: "number", valeur: nombreConvives,fctChange: (e)=>{setNombreConvives(parseInt(e.target.value) || 1);}, valeurMin: 1, valeurMax: 20},
 
-        {labelInput: "Heure de réservation", name: "heure_reservation", type: "time", valeurMin: null,valeurMax: null}
+        {labelInput: "Heure de réservation", name: "heure_reservation", type: "time", valeur: heureReservation, fctChange: (e)=>{setHeure(e.target.value);},valeurMin: null, valeurMax: null}
     ];
     const listeInputs = [];
     for(let i = 0;i < listeInfosInputs.length;i++)
@@ -39,6 +43,8 @@ function Reservation()
             labelInput={listeInfosInputs[i].labelInput} 
             nameInput={listeInfosInputs[i].name} 
             typeInput={listeInfosInputs[i].type}
+            value={listeInfosInputs[i].valeur}
+            onChange={listeInfosInputs[i].fctChange}
             valeurMin={listeInfosInputs[i].valeurMin}
             valeurMax={listeInfosInputs[i].valeurMax}
             />
@@ -78,7 +84,7 @@ function Reservation()
                         </form>
                     </div>
                 </div>
-                <ModalReservation estOuvert={ouvert} onClose={()=>{setOuvert(false)}}/>
+                <ModalReservation estOuvert={ouvert} onClose={()=>{setOuvert(false)}} dateReservee={dateReservation} heureReservation={heureReservation} nombreConvivesPrevus={nombreConvives}/>
             </section>
         </>
     );
