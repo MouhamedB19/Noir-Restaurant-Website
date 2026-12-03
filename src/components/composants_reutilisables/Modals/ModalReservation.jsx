@@ -4,7 +4,7 @@ import BoutonDore from '../BoutonDore'
 import '../../../styles/modalreservation.css'
 import {useState,useRef} from "react";
 import ModalConfirmation from './ModalConfirmation'
-function ModalReservation({estOuvert, onClose, dateReservee, heureReservee, nombreConvivesPrevus})
+function ModalReservation({estOuvert, onClose, creneauReservation})
 {
     if(!estOuvert)
         return null;
@@ -18,7 +18,7 @@ function ModalReservation({estOuvert, onClose, dateReservee, heureReservee, nomb
         createPortal(
             <div className="back-modal">
                 <div className="box-modal" id="box-modal" ref={modalRef}>
-                    {estConfirme ? <ModalConfirmation nom={nom} prenom={prenom} mail={mail} onClose={onClose} refBoxModal={modalRef}/> :
+                    {estConfirme ? <ModalConfirmation nom={nom} prenom={prenom} mail={mail} onClose={onClose} refBoxModal={modalRef} creneauReservation={creneauReservation}/> :
                         <div className="modal-content">
                             <div className="icon-part">
                                 <button className="close-btn" onClick={onClose}>

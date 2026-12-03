@@ -84,7 +84,9 @@ function Reservation()
                         </form>
                     </div>
                 </div>
-                <ModalReservation estOuvert={ouvert} onClose={()=>{setOuvert(false)}} dateReservee={dateReservation} heureReservation={heureReservation} nombreConvivesPrevus={nombreConvives}/>
+                <ModalReservation estOuvert={ouvert} onClose={()=>{setOuvert(false)}} creneauReservation={
+                    {date_reservation : dateReservation, heure_reservation : heureReservation, nombre_convives : nombreConvives}
+                }/>
             </section>
         </>
     );
