@@ -18,7 +18,7 @@ function ModalReservation({estOuvert, onClose, creneauReservation})
         createPortal(
             <div className="back-modal">
                 <div className="box-modal" id="box-modal" ref={modalRef}>
-                    {estConfirme ? <ModalConfirmation nom={nom} prenom={prenom} mail={mail} onClose={onClose} refBoxModal={modalRef} creneauReservation={creneauReservation}/> :
+                    {estConfirme ? <ModalConfirmation infosUtilisateurs={{nom_utilisateur: nom, prenom_utilisateur: prenom, mail_utilisateur: mail}} onClose={onClose} refBoxModal={modalRef} creneauReservation={creneauReservation}/> :
                         <div className="modal-content">
                             <div className="icon-part">
                                 <button className="close-btn" onClick={onClose}>

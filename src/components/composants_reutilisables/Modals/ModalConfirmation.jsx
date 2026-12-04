@@ -1,6 +1,6 @@
 import {createPortal} from "react-dom";
 import '../../../styles/modalconfirmation.css'
-function ModalConfirmation({nom,prenom,mail,onClose,refBoxModal,creneauReservation})
+function ModalConfirmation({infosUtilisateurs,onClose,refBoxModal,creneauReservation})
 {
     const dateFormatee = new Date(creneauReservation.date_reservation).toLocaleDateString("fr-FR",
         {
@@ -13,8 +13,8 @@ function ModalConfirmation({nom,prenom,mail,onClose,refBoxModal,creneauReservati
     return(
         createPortal(
             <div className="box-confirmation">
-                <h3>Merci {prenom} {nom} pour votre réservation !</h3>
-                <span>Un mail de confirmation a été envoyé à l'adresse {mail}.</span>
+                <h3>Merci {infosUtilisateurs.prenom_utilisateur} {infosUtilisateurs.nom_utilisateur} pour votre réservation !</h3>
+                <span>Un mail de confirmation a été envoyé à l'adresse {infosUtilisateurs.mail_utilisateur}.</span>
                 <span>Une table vous attend le {dateFormatee} à {creneauReservation.heure_reservation} pour vos {creneauReservation.nombre_convives} convives.</span>
                 <button className="btn-gold" onClick={onClose}>Fermer</button>
             </div>, refBoxModal.current
