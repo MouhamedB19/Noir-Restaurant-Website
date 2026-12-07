@@ -5,6 +5,8 @@ import Temps from './fonctions_utilitaires/Temps.jsx'
 
 import useReveal from './fonctions_utilitaires/useReveal.js'
 import useLoaded from './fonctions_utilitaires/useLoaded.js'
+import valideReservation from './fonctions_utilitaires/valideReservation.js'
+
 import TitreSection from './composants_reutilisables/TitreSection'
 import Input from './composants_reutilisables/Input'
 import ModalReservation from './composants_reutilisables/Modals/ModalReservation'
@@ -13,10 +15,6 @@ import {useState} from 'react'
 import '../styles/reservation.css'
 
 
-function handleReservation(event){
-    event.preventDefault();
-    setOuvert(true);
-}
 
 function Reservation()
 {
@@ -28,12 +26,19 @@ function Reservation()
     const [imageRef, imageVisible] = useReveal();
     const imageChargee = useLoaded(ReservationImage);
     const [formRef, formVisible] = useReveal();
+
+    const dateActuelle = Temps.DateAujourdhui();
+    const nombreConvivesMinimum = 1;
+    const nombreConvivesMaximum = 20;
+    const heureMinimum = "19:00";
+    const heureMaximum = "22:00";
+
     const listeInfosInputs = [
-        {labelInput: "Date de réservation", name: "date_reservation", type: "date", valeur: dateReservation, fctChange: (e)=>{setDate(e.target.value);},valeurMin: null, valeurMax: null},
+        {labelInput: "Date de réservation", name: "date_reservation", type: "date", valeur: dateReservation, fctChange: (e)=>{setDate(e.target.value);},valeurMin: dateActuelle, valeurMax: null},
 
-        {labelInput: "Nombre de convives", name: "nombre_convives", type: "number", valeur: nombreConvives,fctChange: (e)=>{setNombreConvives(parseInt(e.target.value) || 1);}, valeurMin: 1, valeurMax: 20},
+        {labelInput: "Nombre de convives", name: "nombre_convives", type: "number", valeur: nombreConvives,fctChange: (e)=>{setNombreConvives(parseInt(e.target.value) || 1);}, valeurMin: nombreConvivesMinimum, valeurMax: nombreConvivesMaximum},
 
-        {labelInput: "Heure de réservation", name: "heure_reservation", type: "time", valeur: heureReservation, fctChange: (e)=>{setHeure(e.target.value);},valeurMin: null, valeurMax: null}
+        {labelInput: "Heure de réservation", name: "heure_reservation", type: "time", valeur: heureReservation, fctChange: (e)=>{setHeure(e.target.value);},valeurMin: heureMinimum, valeurMax: heureMaximum}
     ];
     const listeInputs = [];
     for(let i = 0;i < listeInfosInputs.length;i++)
@@ -64,9 +69,9 @@ function Reservation()
                     <div className="box-reservation">
                         <h3>Réserver une table</h3>
                         <form className="form-reservation" onSubmit={(event)=>{
-                            event.preventDefault();
-                            setOuvert(true);
-                        }}>
+                            valideReservation(event,setOuvert);
+                            
+                        }} noValidate>
                             <div className="infos-input">
                                 {listeInputs}
                                 <div className="input-item">                  
