@@ -12,7 +12,7 @@ function Philosophy() {
     const imageChargee = useLoaded(dishPhilosophy);
     return (
         <>
-            <section className="philosophy">
+            <section className="philosophy" id="philosophy">
                 <div className="box-philosophy container">
                     <div className={`philosophy-content ${visibleGauche && imageChargee ? "animation-left": ""}`} ref={elementGauche}>
                         <TitreSection titre="Notre philosophie" numero={1}/>

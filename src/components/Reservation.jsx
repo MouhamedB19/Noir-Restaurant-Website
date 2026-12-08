@@ -58,7 +58,7 @@ function Reservation()
 
     return(
         <>
-            <section className="reservations">
+            <section className="reservations" id="reservation">
                 <div className={`image-part ${imageVisible && imageChargee ? "animation-left" : ""}`} ref={imageRef}>
                     <img src={ReservationImage} alt=""/>
                 </div>

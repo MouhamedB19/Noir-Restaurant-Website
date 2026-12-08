@@ -4,6 +4,7 @@ import {useState} from 'react'
 
 function Header() {
   const [menuOuvert, setMenuOuvert] = useState(false);
+  const [sectionActive, setSectionActive] = useState('Accueil');
   return (
     <>
 
@@ -14,11 +15,11 @@ function Header() {
           <h3>CUISINE CONTEMPORAINE</h3>
         </h1>
         <ul className="list-parts">
-          <li class="chosen"><a href="#">Accueil</a></li>
-          <li><a href="#">Philosophie</a></li>
-          <li><a href="#">Créations</a></li>
-          <li><a href="#">Expériences</a></li>
-          <li><a href="#">Reservations</a></li>
+          <li className={sectionActive == 'Accueil' ? "chosen" : ""}><a href="#" onClick={()=>{setSectionActive('Accueil')}}>Accueil</a></li>
+          <li className={sectionActive == 'Philosophie' ? "chosen" : ""}><a href="#philosophy" onClick={()=>{setSectionActive('Philosophie')}}>Philosophie</a></li>
+          <li className={sectionActive == 'Créations' ? "chosen" : ""}><a href="#creations" onClick={()=>{setSectionActive('Créations')}}>Créations</a></li>
+          <li className={sectionActive == 'Expériences' ? "chosen" : ""}><a href="#experiences" onClick={()=>{setSectionActive('Expériences')}}>Expériences</a></li>
+          <li className={sectionActive == 'Reservations' ? "chosen" : ""}><a href="#reservation" onClick={()=>{setSectionActive('Reservations')}}>Reservations</a></li>
         </ul>
         <button className='btn-burger' onClick={()=> setMenuOuvert(menuOuvert => !menuOuvert)}>
           <svg
@@ -48,7 +49,7 @@ function Header() {
           </svg>
         </button>
       </header>
-      <MenuBurger menu={menuOuvert}/>
+      <MenuBurger menu={menuOuvert} setMenu={setMenuOuvert}/>
     </>
   )
 }

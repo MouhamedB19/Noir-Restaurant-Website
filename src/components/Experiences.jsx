@@ -47,7 +47,7 @@ function Experiences()
     }
     return (
         <>  
-            <section className="experiences">
+            <section className="experiences" id="experiences">
                 <div className="box-experiences container">
                     <div className={`box-title-experiences ${visible ? "animation-bottom" : ""}`} ref={element}>
                         <TitreSection titre="Expériences" numero={3} sousTitre="Des moments pensés comme des créations. Parce qu'un dîner ne se résume pas à ce qui se trouve dans l'assiette." />
