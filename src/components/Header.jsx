@@ -1,6 +1,7 @@
 import '../styles/header.css'
 import MenuBurger from './composants_reutilisables/MenuBurger.jsx'
 import {useState} from 'react'
+import logo from '../assets/icon_noir.svg'
 
 function Header() {
   const [menuOuvert, setMenuOuvert] = useState(false);
@@ -9,7 +10,7 @@ function Header() {
     <>
 
       <header className="container">
-        
+        <img src={logo} alt="Logo du restaurant" className="logo" />
         <h1 className="title">
           NOIR RESTAURANT
           <h3>CUISINE CONTEMPORAINE</h3>
@@ -26,7 +27,7 @@ function Header() {
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             width="24"
-            height="24"
+            height="30"
             fill="none"
             stroke="currentColor"
             stroke-width="1.5"
