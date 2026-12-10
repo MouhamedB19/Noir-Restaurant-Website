@@ -26,10 +26,10 @@ function Footer()
                     <div className={`infos-col ${visible2 ? 'animation-bottom':''}`} ref={column2Ref}>
                         <h3 className="titre-part">Navigation</h3>
                         <ul>
-                            <li><a href="#philosophie">Notre philosophie</a></li>
+                            <li><a href="#philosophy">Notre philosophie</a></li>
                             <li><a href="#creations">Les créations du chef</a></li>
                             <li><a href="#experiences">Les expériences proposées</a></li>
-                            <li><a href="#reservations">Réservations</a></li>
+                            <li><a href="#reservation">Réservations</a></li>
                         </ul>
                     </div>
                     <div className={`infos-col ${visible3 ? 'animation-right':''}`} ref={column3Ref}>

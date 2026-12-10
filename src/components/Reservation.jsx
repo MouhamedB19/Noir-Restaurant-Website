@@ -48,7 +48,7 @@ function Reservation()
             labelInput={listeInfosInputs[i].labelInput} 
             nameInput={listeInfosInputs[i].name} 
             typeInput={listeInfosInputs[i].type}
-            value={listeInfosInputs[i].valeur}
+            valeur={listeInfosInputs[i].valeur}
             onChange={listeInfosInputs[i].fctChange}
             valeurMin={listeInfosInputs[i].valeurMin}
             valeurMax={listeInfosInputs[i].valeurMax}
@@ -89,9 +89,9 @@ function Reservation()
                         </form>
                     </div>
                 </div>
-                <ModalReservation estOuvert={ouvert} onClose={()=>{setOuvert(false)}} creneauReservation={
+                {ouvert && (<ModalReservation onClose={()=>{setOuvert(false)}} creneauReservation={
                     {date_reservation : dateReservation, heure_reservation : heureReservation, nombre_convives : nombreConvives}
-                }/>
+                }/>)}
             </section>
         </>
     );

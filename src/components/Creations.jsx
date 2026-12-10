@@ -38,7 +38,7 @@ function Creations()
     }
     return(
         <>
-            <section class="creations" id="creations">
+            <section className="creations" id="creations">
                 <div className="box-container container">
                     <div className="creations-content">
                         <div className={`box-title ${visible ? "animation-bottom" : ""}`} ref={element}>

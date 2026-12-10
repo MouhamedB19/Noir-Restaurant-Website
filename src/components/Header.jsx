@@ -10,7 +10,7 @@ function Header() {
 
       <header className="container">
         
-        <h1 class="title">
+        <h1 className="title">
           NOIR RESTAURANT
           <h3>CUISINE CONTEMPORAINE</h3>
         </h1>

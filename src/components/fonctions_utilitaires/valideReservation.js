@@ -21,7 +21,7 @@ function valideReservation(event, setOuvert) {
     }
 
     
-    if (heureInput.value < "19:00" || heureInput.value > "23:00") {
+    if (heureInput.value < "19:00" || heureInput.value > "22:00") {
         heureInput.setCustomValidity(
             "Nos réservations sont disponibles de 19h à 23h."
         );

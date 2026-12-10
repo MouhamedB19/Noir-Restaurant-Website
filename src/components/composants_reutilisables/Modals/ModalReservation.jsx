@@ -4,10 +4,9 @@ import BoutonDore from '../BoutonDore'
 import '../../../styles/modalreservation.css'
 import {useState,useRef} from "react";
 import ModalConfirmation from './ModalConfirmation'
-function ModalReservation({estOuvert, onClose, creneauReservation})
+function ModalReservation({onClose, creneauReservation})
 {
-    if(!estOuvert)
-        return null;
+    
     const [nom, setNom] = useState("");
     const [prenom, setPrenom] = useState("");
     const [mail, setMail] = useState("");
