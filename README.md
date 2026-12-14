@@ -180,7 +180,6 @@ Animations disponibles : `animation-bottom`, `animation-left`, `animation-right`
 - [ ] Connecter la réservation à un vrai backend (enregistrement + envoi du mail de confirmation)
 - [ ] Ajouter des textes `alt` pertinents sur les images (accessibilité)
 - [ ] Créer d'autres pages pour le menu et les expériences proposés
-- [ ] Mettre en place le déploiement (Vercel, Netlify…)
 
 ## Auteur
 
