@@ -66,11 +66,11 @@ npm run dev
 Crée un fichier `.env` à la racine (il est ignoré par Git) :
 
 ```env
-VITE_RESTAURANT_ADRESSE=12 rue Exemple, 75000 Paris
+VITE_RESTAURANT_ADRESSE=12 rue des Champs-Elysées
 VITE_RESTAURANT_PHONE=01 23 45 67 89
-VITE_RESTAURANT_MAIL=contact@noir-restaurant.fr
+VITE_RESTAURANT_MAIL=noir.restaurant@gmail.com
 VITE_RESTAURANT_JOURS_HORAIRES=Mardi - Samedi
-VITE_RESTAURANT_HEURES_HORAIRES=19h00 - 23h00
+VITE_RESTAURANT_HEURES_HORAIRES=19h00 - 23h30
 ```
 
 > Ces variables sont utilisées dans le `Footer`. Elles sont intégrées au build : ne mets jamais d'information secrète dedans.
